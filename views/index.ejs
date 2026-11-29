@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FormFlow — Say Hello</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card" aria-labelledby="page-title">
+      <h1 id="page-title">FormFlow</h1>
+      <p class="subtitle">Enter your name below to receive a server-rendered greeting.</p>
+
+      <% if (error) { %>
+        <div id="name-error" class="error-banner" role="alert">
+          <%= error %>
+        </div>
+      <% } %>
+
+      <form action="/greet" method="POST" class="greet-form" novalidate>
+        <div class="form-group">
+          <label for="name">Your name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value="<%= name %>"
+            autocomplete="name"
+            maxlength="50"
+            required
+            aria-required="true"
+            aria-invalid="<%= error ? 'true' : 'false' %>"
+            aria-describedby="<%= error ? 'name-error name-hint' : 'name-hint' %>"
+            placeholder="e.g., Ada Lovelace"
+          >
+          <p id="name-hint" class="hint">Up to 50 characters, containing at least one letter.</p>
+        </div>
+
+        <button type="submit" class="btn">Greet Me</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
+
