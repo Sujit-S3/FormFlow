@@ -24,3 +24,27 @@ test('untrusted text rendered escaped', async () => {
   const r=await post('/greet',{name:'<script>alert(1)</script>'});
   assert.equal(r.status,200); assert.doesNotMatch(await r.text(), /<script>alert\(1\)<\/script>/);
 });
+
+test('only educational root is indexable and sitemap is canonical', async () => {
+  const home = await fetch(url);
+  assert.equal(home.headers.get('x-robots-tag'), null);
+  const html = await home.text();
+  assert.match(html, /Express Form Coursework/);
+  assert.ok(html.includes('<link rel="canonical" href="https://formflow-lcrj.onrender.com/">'));
+  const robots = await fetch(url+'/robots.txt');
+  assert.equal(robots.status, 200);
+  assert.match(robots.headers.get('content-type'), /text\/plain/);
+  assert.ok((await robots.text()).includes('Sitemap: https://formflow-lcrj.onrender.com/sitemap.xml'));
+  const sitemap = await fetch(url+'/sitemap.xml');
+  assert.equal(sitemap.status, 200);
+  assert.match(sitemap.headers.get('content-type'), /application\/xml/);
+  const xml = await sitemap.text();
+  assert.ok(xml.includes('<loc>https://formflow-lcrj.onrender.com/</loc>'));
+  assert.equal((xml.match(/<loc>/g)||[]).length, 1);
+  assert.match((await fetch(url+'/?test=1')).headers.get('x-robots-tag'), /noindex/);
+  for (const data of [{name:'Fictional Example'}, {name:''}]) {
+    const response = await post('/greet',data);
+    assert.match(response.headers.get('x-robots-tag'), /noindex/);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+  }
+});
