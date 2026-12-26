@@ -8,7 +8,8 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 // Parse URL-encoded form submissions and serve static CSS/assets.
-app.use(express.urlencoded({ extended: false }));
+app.disable('x-powered-by');
+app.use(express.urlencoded({ extended: false, limit: '16kb', parameterLimit: 10 }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 /**
@@ -51,7 +52,7 @@ app.get('/', (req, res) => {
 });
 
 app.post('/greet', (req, res) => {
-  const { value, error } = validateName(req.body.name);
+  const { value, error } = validateName(req.body?.name);
 
   if (error) {
     return res.status(400).render('index', {
@@ -65,7 +66,9 @@ app.post('/greet', (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
+if (require.main === module) app.listen(PORT, () => {
   console.log(`FormFlow server running at http://localhost:${PORT}`);
 });
 
+
+module.exports = app;

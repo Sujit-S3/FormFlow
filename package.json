@@ -4,7 +4,8 @@
   "description": "HTML Structure and Basic Server Interaction with Express and EJS",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js"
+    "start": "node app.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",
