@@ -75,3 +75,13 @@ npm test
 
 Submitted names are validated and rendered in the response only. This
 coursework app does not store submissions in a database or file.
+
+## Verified interface walkthrough
+
+Actual screenshots from a local run of the application using a fictional name. This is an educational Express/EJS form demonstration, not a data collection service. A numeric-only name is rejected by server validation; a valid fictional name returns a personalized, server-rendered greeting.
+
+![Name entry form](docs/media/start.jpg)
+
+![Validation feedback](docs/media/validation.jpg)
+
+![Server-rendered greeting](docs/media/greeting.jpg)
