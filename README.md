@@ -6,21 +6,28 @@ A beginner-friendly Node.js, Express, and EJS web application demonstrating acce
 
 ```text
 FormFlow/
-├── app.js             # Express server, middleware, and GET/POST routes
-├── package.json       # Project metadata, scripts, and dependencies
-├── README.md          # Setup instructions and request flow overview
+├── .github/workflows/ci.yml  # Coursework CI checks
+├── .gitignore
+├── app.js                    # Express server, middleware, and GET/POST routes
+├── levels/
+│   └── level-1-beginner.md   # Level 1 implementation notes
+├── package.json              # Project metadata, scripts, and dependencies
+├── package-lock.json         # Locked dependency versions
+├── README.md                 # Setup instructions and request flow overview
 ├── public/
-│   └── styles.css     # Responsive, accessible CSS styling
+│   └── styles.css            # Responsive, accessible CSS styling
+├── test/
+│   └── http.test.cjs         # HTTP route and validation tests
 └── views/
-    ├── index.ejs      # Name input form and inline validation error display
-    └── greeting.ejs   # Server-rendered personalized greeting page
+    ├── index.ejs             # Name input form and inline validation error display
+    └── greeting.ejs          # Server-rendered personalized greeting page
 ```
 
 ## Setup and Running
 
 1. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 
 2. Start the server:
@@ -37,7 +44,7 @@ FormFlow/
 ## Usage
 
 - **Valid submission:** Enter a name (for example, `Ada Lovelace`) and click **Greet Me** to view the personalized server-rendered greeting.
-- **Empty or invalid submission:** Submit an empty field, whitespace, or a value without any letters (such as `12345`) to see the server-side validation error while keeping the form available to try again.
+- **Empty or invalid submission:** Submit an empty field, whitespace, a value without any letters (such as `12345`), or a name longer than 50 characters to see the server-side validation error while keeping the form available to try again.
 
 ## How the GET, POST, and EJS Flow Works
 
@@ -55,3 +62,16 @@ FormFlow/
 3. **Safe EJS Rendering:**
    - User-provided values are output using EJS's escaped tag `<%= ... %>` (never `<%- ... %>`), so HTML special characters like `<` and `>` are automatically escaped and cannot execute as raw HTML or scripts.
 
+
+## Tests
+
+Run the HTTP route and validation tests with:
+
+```bash
+npm test
+```
+
+## Data handling
+
+Submitted names are validated and rendered in the response only. This
+coursework app does not store submissions in a database or file.
